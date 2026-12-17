@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ein Tag am See</title>
+<meta name="claude:search" content="Ruhige, illustrierte Website: ein Bergsee, dessen Licht sich mit einem Uhrzeit-Regler durch den ganzen Tag bewegen lässt, von der blauen Stunde über Mittag und Abendrot bis zum Sternenhimmel. Dazu ein Panorama mit fünf Tageszeiten nebeneinander. Interaktives Landschaftsposter.">
+<style>
+:root{color-scheme:dark;--near:#1c1838;--low:#ffab5e;--deep:#15132e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:#fff;font:18px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+svg{display:block;width:100%;height:100%}
+#held{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+#held>svg{position:absolute;inset:0}
+.wort{position:absolute;z-index:2;top:clamp(32px,8vh,88px);left:max(6vw,20px);right:max(6vw,20px)}
+h1{font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:-.02em}
+#satz{margin-top:18px;max-width:30em;font-size:clamp(18px,2vw,23px);line-height:1.45;min-height:2.9em}
+.uhr{position:absolute;z-index:2;bottom:clamp(20px,5vh,48px);left:max(6vw,20px);right:max(6vw,20px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.5vw,32px)}
+output{font-size:clamp(26px,3vw,38px);line-height:1;font-variant-numeric:tabular-nums lining-nums;min-width:3.1em}
+input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+input:active{cursor:grabbing}
+input::-webkit-slider-runnable-track{height:1px;background:#ffffffb0}
+input::-moz-range-track{height:1px;background:#ffffffb0}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--sonne,#fff);border:0;box-shadow:0 0 0 7px #ffffff30}
+input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--sonne,#fff);border:0;box-shadow:0 0 0 7px #ffffff30}
+button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+#spiel{min-height:44px;padding:0 20px;border:1px solid #ffffffb0;border-radius:22px;min-width:9.2em}
+#spiel:hover{background:#ffffff26}
+:focus-visible{outline:2px solid #fff;outline-offset:5px;border-radius:22px}
+.glanz path{animation:glanz 5s ease-in-out infinite alternate}
+.glanz path:nth-child(3n){animation-duration:7s;animation-delay:-3s}.glanz path:nth-child(3n+1){animation-duration:6s;animation-delay:-5s}
+@keyframes glanz{from{transform:scaleX(.72)}to{transform:scaleX(1.12)}}
+.boot{animation:boot 9s ease-in-out infinite alternate}
+@keyframes boot{from{transform:translate(-9px,1px) rotate(-.6deg)}to{transform:translate(9px,-1px) rotate(.6deg)}}
+.wolken{animation:zug 90s ease-in-out infinite alternate}@keyframes zug{to{transform:translateX(120px)}}
+.text{padding:clamp(72px,12vw,150px) max(6vw,20px) clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.1;letter-spacing:-.01em;max-width:17em;text-wrap:balance}
+.text p{margin-top:20px;max-width:34em;color:#e6e2f2}
+#fries{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:min(78vh,760px)}
+#fries button{position:relative;padding:0;overflow:hidden;text-align:left;display:block;height:100%}
+#fries svg{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#fries button:hover svg{transform:scale(1.045)}
+#fries button:focus-visible{outline-offset:-8px;border-radius:0}
+#fries span{position:absolute;left:clamp(12px,1.8vw,28px);right:8px;bottom:22px;line-height:1.3;font-size:clamp(16px,1.6vw,21px)}
+#fries small{display:block;font-size:15px;color:#f2eefa}
+footer{padding:clamp(64px,10vw,130px) max(6vw,20px) clamp(48px,6vw,80px);display:grid;grid-template-columns:3fr 2fr;gap:32px 6vw;align-items:end}
+footer p{color:#e6e2f2;max-width:30em}
+a{color:#fff;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+@media(max-width:700px){
+.uhr{grid-template-columns:auto auto;justify-content:space-between}.uhr input{grid-column:1/-1;grid-row:1}
+#fries{grid-template-columns:minmax(0,1fr);height:auto}#fries button{height:310px}
+footer{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="held">
+<div class="wort"><h1>Ein Tag am See</h1><p id="satz"></p></div>
+<div class="uhr"><output id="zeit" for="regler"></output><input id="regler" type="range" min="0" max="1439" step="1" value="1170" autocomplete="off" aria-label="Uhrzeit"><button id="spiel">Tag abspielen</button></div>
+</header>
+<main>
+<section class="text"><h2>Derselbe See, fünfmal anders</h2><p>Kein Berg bewegt sich, kein Baum. Nur das Licht wandert, und alles ist neu. Wähle einen Augenblick, und der See oben nimmt seine Stunde an.</p></section>
+<section id="fries" aria-label="Fünf Tageszeiten"></section>
+</main>
+<footer><h2>Schön ist, was man weglassen kann.</h2><p>Hier gibt es keine Laufschrift, kein Krümel-Banner und keinen Toaster. Wer das vermisst, findet bei <a href="https://franziskapfueller.github.io/uglywebsite/">Günther</a> von allem reichlich.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),H=560;
+// Licht: Stunde, Himmel oben/mitte/unten, Vordergrund, Sonne
+const L=[[0,'#070b22','#131c42','#2b3866','#060918','#dfe6ff'],[4,'#0b1130','#232b5c','#4d4a80','#080b1e','#dfe6ff'],[5.3,'#1c2a5e','#5d5590','#d393a0','#11132e','#ffc9a8'],
+[7,'#3d5c98','#c98fa6','#ffcf96','#1d2444','#fff0c4'],[9.5,'#2468a6','#72acd2','#f2e3c8','#143a50','#fffbe6'],[13,'#17609f','#4f9dce','#cfe8ee','#0f3d4c','#ffffff'],
+[17,'#24639d','#7faac4','#fbdca2','#1b3850','#fff6d0'],[19.4,'#383f82','#c8627f','#ffb066','#211a3e','#ffe9a8'],[20.6,'#232659','#8a4a7c','#f0836a','#17132f','#ffc08a'],
+[22,'#0e1335','#2c2d62','#584a80','#0a0c20','#dfe6ff'],[24,'#070b22','#131c42','#2b3866','#060918','#dfe6ff']];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,k)=>'#'+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*k).toString(16).padStart(2,'0')).join('');
+const licht=t=>{let i=1;while(L[i][0]<t)i++;const a=L[i-1],b=L[i],k=(t-a[0])/(b[0]-a[0]);return a.slice(1).map((c,j)=>mix(c,b[j+1],k*k*(3-2*k)))};
+let saat=7;const zuf=()=>(saat=(saat*16807)%2147483647)/2147483647;
+// Bergketten: Summe von Wellen, in der Mitte öffnet sich das Tal
+const kette=(hoch,f,ph,tal)=>{let d=`M0 ${H}`;for(let x=0;x<=1600;x+=10){const o=1-tal*Math.exp(-(((x-800)/430)**2)),
+ w=.55+.25*Math.sin(x*f+ph)+.14*Math.sin(x*f*2.3+ph*2)+.07*Math.sin(x*f*5.1+ph)+.025*Math.sin(x*f*13+ph*3);d+=`L${x} ${(H-hoch*w*o).toFixed(1)}`}return d+`L1600 ${H}z`};
+const ketten=[kette(250,.0062,1.1,.5),kette(190,.0081,3.9,.62),kette(130,.0112,.4,.7),kette(62,.017,2.2,.45)];
+const tanne=(x,y,h)=>{let d=`M${x} ${y-h}`;const n=6,b=h*.2;for(let i=1;i<=n;i++){const w=b*i/n;d+=`L${(x+w).toFixed(1)} ${(y-h+h*.93*i/n).toFixed(1)}L${(x+w*.45).toFixed(1)} ${(y-h+h*.9*i/n).toFixed(1)}`}d+=`V${y}H${x-b*.12}`;for(let i=n;i>0;i--){const w=b*i/n;d+=`L${(x-w*.45).toFixed(1)} ${(y-h+h*.9*i/n).toFixed(1)}L${(x-w).toFixed(1)} ${(y-h+h*.93*i/n).toFixed(1)}`}return d+'z'};
+let wald='',ufer='';for(let x=-10;x<1620;x+=9+zuf()*15){const r=Math.abs(x-800)/800;if(r>.2)wald+=tanne(x,H+1,14+r*34+zuf()*20)}
+for(const[x,h]of[[18,400],[92,300],[160,360],[232,215],[290,130],[1330,140],[1392,250],[1462,350],[1530,290],[1590,420]])ufer+=tanne(x,885,h);
+const sterne=Array.from({length:130},()=>`<circle cx="${(zuf()*1600).toFixed()}" cy="${(zuf()**1.4*430).toFixed()}" r="${(.6+zuf()**3*1.9).toFixed(1)}" opacity="${(.4+zuf()*.6).toFixed(2)}"/>`).join('');
+const linse=(x,y,w,h)=>`M${x-w} ${y}Q${x-w*.3} ${y-h} ${x} ${y-h*.8}T${x+w} ${y}Q${x} ${y+h*.5} ${x-w} ${y}z`;
+const wolken=[[420,250,230,20],[560,272,170,12],[1020,205,260,18],[1180,226,180,12],[820,330,210,10],[180,340,190,12],[1420,320,220,14]].map(w=>linse(...w)).join('');
+const glanz=Array.from({length:34},(_,i)=>{const y=8+i*9.6,w=(16+i*2.6)*(.5+zuf()),x=(zuf()-.5)*(8+i*1.7);return`<path d="${linse(x,y,w,1.4+i*.12)}" opacity="${(.95-i*.021).toFixed(2)}"/>`}).join('');
+const ripp=Array.from({length:46},()=>{const y=zuf()**1.5*320;return linse(zuf()*1600,H+8+y,30+y*.5*zuf()+20,1+y*.006)}).join('');
+let nr=0;
+const szene=vb=>{const n='s'+nr++;return`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="${n}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--top)"/><stop offset=".55" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--low)"/></linearGradient>
+<linearGradient id="${n}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--low)"/><stop offset=".3" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--tief)"/></linearGradient>
+<linearGradient id="${n}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c24" stop-opacity=".38"/><stop offset="1" stop-color="#0a0c24" stop-opacity="0"/></linearGradient>
+<radialGradient id="${n}s"><stop offset="0" stop-color="var(--sonne)" stop-opacity=".75"/><stop offset=".3" stop-color="var(--sonne)" stop-opacity=".28"/><stop offset="1" stop-color="var(--sonne)" stop-opacity="0"/></radialGradient>
+<linearGradient id="${n}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--low)" stop-opacity="0"/><stop offset="1" stop-color="var(--low)" stop-opacity=".55"/></linearGradient>
+<g id="${n}b">${ketten.map((d,i)=>`<path d="${d}" fill="var(--b${i})"/>`).join('')}<path d="${wald}" fill="var(--b4)"/></g></defs>
+<path d="M0 0h1600v${H}H0z" fill="url(#${n}h)"/><g fill="#fff" style="opacity:var(--nacht)">${sterne}</g>
+<path d="M0 0h1600v500H0z" fill="url(#${n}t)"/><g class="sonne"><circle r="300" fill="url(#${n}s)"/><circle r="36" fill="var(--sonne)"/></g>
+<g class="mond"><circle r="130" fill="url(#${n}s)" opacity=".45"/><path d="M8-27a28 28 0 1 0 19 35a23 23 0 0 1-19-35z" fill="#f4f1e4"/></g>
+<path class="wolken" d="${wolken}" fill="var(--wolke)" opacity=".55"/>
+<use href="#${n}b"/><path d="M0 430h1600v${H-430}H0z" fill="url(#${n}d)" opacity=".5"/>
+<path d="M0 ${H}h1600v340H0z" fill="url(#${n}w)"/><use href="#${n}b" transform="translate(0 ${H*1.9}) scale(1 -.9)" opacity=".42"/>
+<path d="${ripp}" fill="var(--low)" opacity=".3"/><g class="glanz" fill="var(--sonne)">${glanz}</g>
+<g fill="var(--b4)"><path d="M610 ${H+2}v-20l22-17 22 17v20z"/><path d="M590 ${H+5}q45-9 95 0z"/></g><path d="M626 ${H-13}h12v9h-12z" fill="#ffd27a" style="opacity:var(--lampe)"/><path d="${linse(632,H+14,13,2)}${linse(632,H+24,9,2)}${linse(633,H+36,12,2)}" fill="#ffd27a" style="opacity:var(--lampe)"/>
+<g transform="translate(905 690)"><path d="${linse(0,17,78,7)}" fill="var(--near)" opacity=".4"/><g class="boot" fill="var(--near)"><path d="M-66-4q64 14 132-3q-9 22-33 23h-66q-24-2-33-20z"/><path d="M-12 2q-3-27 9-31q13 2 12 31z"/><circle cx="-1" cy="-38" r="8"/><path d="M-13-41q12-13 25 0z"/><path d="M4-20l56 34" stroke="var(--near)" stroke-width="3"/><circle cx="62" cy="-12" r="4" fill="#ffd27a" style="opacity:var(--lampe)"/></g></g>
+<path d="M0 900V848q150-34 330 18q60 18 110 34zM1600 900V842q-140-30-290 20q-60 20-110 38z" fill="var(--near)"/><path d="${ufer}" fill="var(--near)"/></svg>`};
+const fest=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
+const stell=(svg,t,x0)=>{const[top,mid,low,near,so]=licht(t),S=svg.style;
+ const nacht=t<12?1-fest(t,4,6.2):fest(t,20.2,22.2),set=(k,v)=>S.setProperty('--'+k,v);
+ set('top',top);set('mid',mid);set('low',low);set('near',near);set('sonne',so);set('nacht',nacht);set('lampe',t<12?1-fest(t,5.5,7):fest(t,19,20.5));
+ set('tief',mix(top,near,.6));set('wolke',mix(low,'#ffffff',nacht>.5?0:.35));
+ [.3,.48,.66,.82,.9].forEach((k,i)=>set('b'+i,mix(i<2?mix(low,mid,.5):mid,near,k)));
+ const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sicht=Math.min(vb.width,r.width/Math.max(r.width/vb.width,r.height/vb.height)||vb.width),breit=sicht>1000,mitte=breit?1000:800,weit=breit?370:sicht*.36;
+ const hub=x0!=null?(vb.height<400?190:390):sicht<700?290:390,bogen=k=>H+30-Math.max(0,Math.sin(Math.PI*k))**.6*hub;
+ const p=(t-5.7)/15.1,q=((t+4)%24)/10,tag=p>0&&p<1,sx=x0??mitte+(p*2-1)*weit,mx=x0??mitte+(q*2-1)*weit;
+ const s=svg.querySelector('.sonne'),m=svg.querySelector('.mond'),g=svg.querySelector('.glanz');
+ s.setAttribute('transform',`translate(${sx} ${bogen(p)})`);s.style.opacity=tag?1:0;
+ m.setAttribute('transform',`translate(${mx} ${bogen(q)})`);m.style.opacity=q<1?nacht:0;
+ const hell=p<.5?fest(p,.02,.12):1-fest(p,.9,.99);g.setAttribute('transform',`translate(${tag?sx:mx} ${H})`);g.style.opacity=tag?hell*.8:q<1?nacht*.45:0;
+ return{near,top,so}};
+const saetze=[[4.5,'Die Sterne liegen im Wasser. In der Hütte hat jemand das Licht angelassen.'],[6.3,'Blaue Stunde. Der Tag holt Luft, bevor er beginnt.'],[9,'Die Sonne findet das Tal, und der Nebel macht ihr Platz.'],[11.5,'Vormittag. Das Wasser ist klar, der Kopf auch.'],[15,'Mittag. Alles steht still, sogar das Ruder.'],[18.4,'Das Licht wird länger und die Wege nach Hause auch.'],[20.8,'Für ein paar Minuten ist der See aus Gold.'],[22,'Das Rot geht, die erste Lampe bleibt.'],[25,'Die Sterne liegen im Wasser. In der Hütte hat jemand das Licht angelassen.']];
+$('held').insertAdjacentHTML('afterbegin',szene('0 0 1600 900'));const gross=$('held').firstElementChild,R=$('regler');
+const male=()=>{const t=+R.value/60,{near,so,top}=stell(gross,t),u=`${Math.floor(t)}`.padStart(2,'0')+':'+`${R.value%60}`.padStart(2,'0');
+ $('zeit').textContent=u;R.setAttribute('aria-valuetext',u+' Uhr');const s=saetze.find(s=>t<s[0])[1];if($('satz').textContent!==s)$('satz').textContent=s;
+ document.documentElement.style.setProperty('--sonne',so);document.documentElement.style.setProperty('--deep',mix(near,'#080a1c',.25))};
+const bilder=[[5.25,'Blaue Stunde'],[7.5,'Morgen'],[13,'Mittag'],[19.5,'Abendrot'],[23.5,'Nacht']];
+const uhr=t=>String(Math.floor(t)).padStart(2,'0')+':'+String(Math.round(t%1*60)).padStart(2,'0');
+$('fries').innerHTML=bilder.map(([t,n],i)=>`<button data-t="${Math.round(t*60)}">${szene(`${i*320} 100 320 800`)}<span>${n}<small>${uhr(t)} Uhr</small></span></button>`).join('');
+const kacheln=()=>[...$('fries').children].forEach((b,i)=>{const s=b.querySelector('svg');s.setAttribute('viewBox',`${i*320} ${innerWidth>700?'100 320 800':'340 320 300'}`);stell(s,bilder[i][0],i*320+160)});
+// Sanfte Fahrt durch die Zeit
+let lauf=0;const halt=()=>{cancelAnimationFrame(lauf);lauf=0;$('spiel').textContent='Tag abspielen'};
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+const fahr=z=>{halt();if(ruhig.matches){R.value=z;return male()}const a=+R.value,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/2200);R.value=a+(z-a)*(k*k*(3-2*k));male();lauf=k<1?requestAnimationFrame(f):0};lauf=requestAnimationFrame(f)};
+$('spiel').addEventListener('click',()=>{if(lauf)return halt();let v=+R.value,alt=performance.now();$('spiel').textContent='Anhalten';const f=n=>{v=(v+(n-alt)*.032)%1440;alt=n;R.value=v;male();lauf=requestAnimationFrame(f)};lauf=requestAnimationFrame(f)});
+R.addEventListener('input',()=>{halt();male()});
+$('fries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scrollTo({top:0});fahr(+b.dataset.t)});
+const ro=new ResizeObserver(()=>{male();kacheln()});ro.observe($('held'));male();kacheln();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:R.value}));hot?.ready?.(d=>{if(d?.t){R.value=d.t;male()}});
+}
+</script>
+</body>
+</html>
