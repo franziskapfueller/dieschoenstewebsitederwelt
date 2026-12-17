@@ -4,93 +4,99 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ein Tag am See</title>
-<meta name="description" content="Ein gezeichneter Bergsee, dessen Licht sich mit einem Regler durch den ganzen Tag bewegen lässt.">
+<meta name="description" content="Ein gezeichneter Bergsee, dessen Licht sich mit einem Regler aus Glas durch den ganzen Tag bewegen lässt.">
 <style>
-:root{color-scheme:light;--primary:#133e8f;--hover:#183770;--pressed:#173160;--light-blue:#e5ecf4;--cyan:#20b9d6;--cyan-light:#92e0ef;--dark-grey:#4c5466;--grey:#c2c2c2;--white:#fff;--rand:20px;--steg:12px}
+:root{color-scheme:light;--primary:#133e8f;--dark-grey:#4c5466;--rand:16px;--feder:linear(0,.3 10%,.76 24%,1.03 38%,1.06 48%,1.02 62%,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--white);color:var(--dark-grey);font:450 17px/26px "Wix Madefor Text",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--dark-grey);font:400 17px/26px -apple-system,"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
-h1{font:700 40px/40px "Wix Madefor Text",Arial,sans-serif;text-transform:uppercase;text-wrap:balance}
+h1{font-size:40px;line-height:40px;font-weight:700;text-transform:uppercase;text-wrap:balance}
 h2{font-size:32px;line-height:36px;font-weight:700;color:var(--primary);text-wrap:balance}
 svg{display:block;width:100%;height:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--primary);outline-offset:4px}
 .mitte{max-width:1440px;margin-inline:auto;padding-inline:var(--rand)}
-.icon{font:300 16px/1 "Material Symbols Rounded";width:16px;height:16px;overflow:hidden;flex:none;letter-spacing:0;text-transform:none;font-feature-settings:"liga"}
-html:not(.ic) .icon{display:none}
+/* Glas: Tönung, Lichtkante, Glanz unter dem Zeiger */
+.glas{position:relative;border-radius:var(--r,36px);color:#fff;background:rgb(13 38 92/var(--ton,.42));-webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7);
+ box-shadow:inset 0 0 18px rgb(255 255 255/.16),inset 0 10px 14px -10px rgb(255 255 255/.5),0 14px 36px rgb(6 20 56/.3),0 2px 6px rgb(6 20 56/.18)}
+.glas::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.25px;pointer-events:none;background:linear-gradient(160deg,#fff,rgb(255 255 255/.35) 22%,rgb(255 255 255/.08) 50%,rgb(255 255 255/.3) 78%,rgb(255 255 255/.9));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glas::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(150px circle at var(--mx,50%) var(--my,0%),rgb(255 255 255/.3),transparent)}
+.glas:hover::after{opacity:1}
+.glas :focus-visible,.glas:focus-visible{outline-color:#fff;outline-offset:2px}
 /* Bühne */
-#buehne{position:relative;height:76vh;height:76svh;min-height:560px;overflow:hidden;color:var(--white)}
+#buehne{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff}
 #buehne>svg{position:absolute;inset:0}
-#buehne .mitte{position:relative;padding-top:32px}
+.kopf{position:relative;padding-top:32px}
 .info{display:inline-block;position:relative;font-size:14px;line-height:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:.9em 1em 0 .85em;margin-bottom:32px}
 .info::before{content:"";position:absolute;inset:0 0 auto;height:.75em;border:solid;border-width:1px 1px 0;border-top-left-radius:.75em}
 .info::after{content:"";position:absolute;left:100%;top:0;width:4.25em;border-top:1px solid}
 #satz{margin-top:16px;max-width:480px;font-size:19px;line-height:26px;text-wrap:balance}
-/* Steuerung */
-#steuer{padding-block:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-output{font-size:28px;line-height:32px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
-input{appearance:none;-webkit-appearance:none;grid-column:1/-1;grid-row:2;width:100%;height:40px;margin:0;background:none;cursor:grab;border-radius:1000px}
-input::-webkit-slider-runnable-track{height:4px;border-radius:1000px;background:linear-gradient(var(--primary) 0 0) 0/var(--stand,50%) 100% no-repeat var(--light-blue)}
-input::-moz-range-track{height:4px;border-radius:1000px;background:var(--light-blue)}input::-moz-range-progress{height:4px;border-radius:1000px;background:var(--primary)}
-input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--primary)}
-input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--primary)}
-input:hover::-webkit-slider-thumb{background:var(--hover)}
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:1000px;background:var(--primary);color:var(--white);font-size:13px;line-height:16px;font-weight:700;text-decoration:none;transition:background .3s ease-out,color .3s ease-out}
-.knopf:hover{background:var(--hover)}.knopf:active{background:var(--pressed)}
-#spiel{min-width:160px}
-.rolle{grid-column:1/-1;overflow-x:auto;scrollbar-width:none;padding:8px;margin:-8px}
-#wahl{display:inline-flex;border:1.5px solid var(--grey);border-radius:40px;padding:6px;background:var(--white)}
-#wahl button{flex:none;padding:8px 16px;border-radius:1000px;font-size:12px;line-height:16px;font-weight:700;transition:background .3s ease-out,color .3s ease-out}
-#wahl [aria-pressed=true]{background:var(--light-blue);color:var(--primary)}#wahl button:hover{color:var(--primary)}
+#dock{position:absolute;inset:auto 0 16px;display:flex;flex-direction:column;gap:12px}
+#wahl{display:flex;padding:6px;--r:30px}
+#wahl button{position:relative;z-index:1;flex:1 1 auto;height:44px;padding:0 8px;border-radius:24px;text-align:center;white-space:nowrap;font-size:13px;line-height:16px;font-weight:600}
+#linse{position:absolute;left:0;top:6px;height:44px;border-radius:24px;opacity:0;background:rgb(255 255 255/.2);box-shadow:inset 0 1px 1px rgb(255 255 255/.85),inset 0 -1px 1px rgb(255 255 255/.4),inset 0 0 10px rgb(255 255 255/.25),0 4px 12px rgb(6 20 56/.22);transition:transform .7s var(--feder),width .7s var(--feder),opacity .3s}
+#zeile{display:flex;align-items:center;gap:16px;padding:8px 8px 8px 20px;--r:30px}
+output{font-size:22px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums;min-width:62px}
+input{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:none;cursor:grab;border-radius:24px}
+input:active{cursor:grabbing}
+input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(#fff 0 0) 0/var(--stand,50%) 100% no-repeat rgb(255 255 255/.28)}
+input::-moz-range-track{height:6px;border-radius:3px;background:rgb(255 255 255/.28)}input::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:24px;margin-top:-9px;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgb(6 20 56/.35);transition:transform .45s var(--feder),background .25s}
+input::-moz-range-thumb{width:38px;height:24px;border:0;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgb(6 20 56/.35)}
+input:active::-webkit-slider-thumb{transform:scale(1.45);background:rgb(255 255 255/.3);box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px rgb(255 255 255/.7),inset 0 0 8px rgb(255 255 255/.5),0 6px 16px rgb(6 20 56/.35)}
+#spiel{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.2);box-shadow:inset 0 1px 1px rgb(255 255 255/.8),inset 0 -1px 1px rgb(255 255 255/.35);transition:transform .5s var(--feder),background .3s}
+#spiel:hover{background:rgb(255 255 255/.32)}#spiel:active{transform:scale(.9)}
+#spiel svg{width:18px;height:18px;fill:#fff}
 /* Kacheln */
-#zeiten{padding-top:72px}
+#zeiten{padding-block:72px}
 #zeiten p.lauf{margin-top:32px;max-width:620px}
-#fries{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--steg)}
-#fries button{display:block;border-radius:12px}
+#fries{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#fries button{position:relative;display:block;height:340px;border-radius:30px;overflow:hidden}
 #fries button:last-child{grid-column:1/-1}
-.bild{display:block;position:relative;height:320px;border-radius:12px;overflow:hidden}
-.bild svg{transition:transform .6s ease-out}#fries button:hover svg{transform:scale(1.03)}
-.badge{position:absolute;left:12px;top:12px;padding:4px 8px;border-radius:1000px;background:var(--light-blue);color:var(--primary);font-size:12px;line-height:16px;font-weight:700}
-#fries h3{margin-top:16px;font-size:19px;line-height:26px;font-weight:700;color:var(--primary)}
-.weiter{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;line-height:20px;font-weight:700;color:var(--primary)}
-#fries button:hover .weiter{color:var(--hover)}
+#fries svg{transition:transform .9s var(--feder)}#fries button:hover svg{transform:scale(1.04)}
+#fries .glas{position:absolute;inset:auto 8px 8px;--r:22px;--ton:.5;padding:10px 16px 12px}
+#fries h3{font-size:17px;line-height:24px;font-weight:600}#fries .glas span{display:block;font-size:14px;line-height:20px}
 /* Schluss */
-#ende{padding-block:72px 40px}
-.flaeche{background:var(--primary);color:var(--cyan-light);border-radius:20px;padding:40px 24px}
-.flaeche h2{color:var(--white)}.flaeche p{margin:32px 0;max-width:620px}
-.weiss{background:none;color:var(--white);box-shadow:inset 0 0 0 1.5px var(--white)}.weiss:hover{background:var(--white);color:var(--primary)}.flaeche :focus-visible{outline-color:var(--white)}
-footer{padding-bottom:40px;font-size:13px;line-height:16px}
+#ende{position:relative;overflow:hidden;padding-block:96px}
+#ende>svg{position:absolute;inset:0}
+#tafel{max-width:720px;padding:32px 24px;--r:40px;--ton:.32}
+#tafel h2{color:#fff}#tafel p{margin:24px 0 32px}
+#tafel a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;color:var(--primary);background:#fff;font-size:16px;line-height:20px;font-weight:600;text-decoration:none;transition:transform .5s var(--feder)}
+#tafel a:hover{transform:scale(1.04)}#tafel a:active{transform:scale(.97)}
+footer{position:relative;margin-top:96px;color:#fff;font-size:13px;line-height:16px}
+.defs{position:absolute;width:0;height:0}
 /* Szene */
 .glanz path{animation:glanz 5s ease-in-out infinite alternate}.glanz path:nth-child(3n){animation-duration:7s;animation-delay:-3s}
 @keyframes glanz{from{transform:scaleX(.8)}to{transform:scaleX(1.08)}}
 .boot{animation:boot 9s ease-in-out infinite alternate}
 @keyframes boot{from{transform:translate(-8px,1px) rotate(-.5deg)}to{transform:translate(8px,-1px) rotate(.5deg)}}
 @media(min-width:768px){
-:root{--rand:40px;--steg:20px}
-h1{font-size:68px;line-height:68px}h2{font-size:40px;line-height:44px}output{font-size:32px;line-height:36px;min-width:96px}
-#buehne .mitte{padding-top:48px}
-#steuer{grid-template-columns:auto minmax(0,1fr) auto;gap:24px 32px}input{grid-column:2;grid-row:1}
-#zeiten,#ende{padding-top:96px}
-#fries{grid-template-columns:repeat(5,minmax(0,1fr))}#fries button:last-child{grid-column:auto}.bild{height:400px}
-.flaeche{padding:80px}}
-@media(min-width:1366px){:root{--rand:80px}}
-@media(min-width:1920px){h1{font-size:82px;line-height:82px;letter-spacing:-.04em}h2{font-size:48px;line-height:52px}output{font-size:40px;line-height:44px}}
+:root{--rand:40px}
+h1{font-size:68px;line-height:68px}h2{font-size:40px;line-height:44px}
+.kopf{padding-top:72px}#dock{bottom:32px}
+#zeiten{padding-block:96px}
+#fries{grid-template-columns:repeat(5,minmax(0,1fr))}#fries button{height:440px}#fries button:last-child{grid-column:auto}
+#ende{padding-block:144px 40px}#tafel{padding:56px}
+#wahl button{padding:0 20px;font-size:15px}}
+@media(min-width:1080px){#dock{flex-direction:row}#wahl{flex:none}#zeile{flex:1}}
+@media(min-width:1366px){:root{--rand:80px}#fries{gap:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.glas{background:#133e8f;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
 </head>
 <body>
+<svg class="defs" aria-hidden="true"><defs id="filter"></defs></svg>
 <main>
-<section id="buehne"><div class="mitte"><span class="info">Tageslicht</span><h1>Ein Tag am See</h1><p id="satz"></p></div></section>
-<div id="steuer" class="mitte"><output id="zeit" for="regler"></output><input id="regler" type="range" min="0" max="1439" value="450" autocomplete="off" aria-label="Uhrzeit"><button id="spiel" class="knopf"><span class="icon" aria-hidden="true">play_arrow</span><span>Tag abspielen</span></button><div class="rolle"><div id="wahl" role="group" aria-label="Tageszeit"></div></div></div>
+<section id="buehne"><div class="mitte kopf"><span class="info">Tageslicht</span><h1>Ein Tag am See</h1><p id="satz"></p></div>
+<div id="dock" class="mitte"><div id="wahl" class="glas" role="group" aria-label="Tageszeit"></div><div id="zeile" class="glas"><output id="zeit" for="regler"></output><input id="regler" type="range" min="0" max="1439" value="450" autocomplete="off" aria-label="Uhrzeit"><button id="spiel" aria-label="Tag abspielen"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l10.5-6.500z"/></svg></button></div></div></section>
 <section id="zeiten" class="mitte"><h2>Derselbe See, fünfmal anders</h2><p class="lauf">Kein Berg bewegt sich, kein Baum. Nur das Licht wandert, und alles ist neu. Wähle einen Augenblick, und der See oben nimmt seine Stunde an.</p><div id="fries"></div></section>
-<section id="ende" class="mitte"><div class="flaeche"><h2>Schön ist, was man weglassen kann</h2><p>Hier gibt es keine Laufschrift, kein Krümel-Banner und keinen Toaster. Wer das vermisst, findet bei Günther von allem reichlich.</p><a class="knopf weiss" href="https://franziskapfueller.github.io/uglywebsite/">Zu Günthers Toaster-Welt<span class="icon" aria-hidden="true">arrow_outward</span></a></div></section>
+<section id="ende"><div class="mitte"><div id="tafel" class="glas"><h2>Schön ist, was man weglassen kann</h2><p>Hier gibt es keine Laufschrift, kein Krümel-Banner und keinen Toaster. Wer das vermisst, findet bei Günther von allem reichlich.</p><a href="https://franziskapfueller.github.io/uglywebsite/">Zu Günthers Toaster-Welt</a></div></div><footer class="mitte">Private Designstudie, nur zum Test.</footer></section>
 </main>
-<footer class="mitte">Private Designstudie, nur zum Test.</footer>
 <script>
 {
 const $=i=>document.getElementById(i),H=560;
 const T={pri:'#133e8f',hov:'#183770',pre:'#173160',cy:'#20b9d6',cd:'#178196',cl:'#92e0ef',ct:'#d7ebf5',ye:'#fbba00',yl:'#fcce59',yt:'#fff3d7',w:'#ffffff'};
-// Stunde, Himmel oben, Mitte, Dunst, Horizont, Vordergrund, Sonne: nur Farben des Systems
+// Stunde, Himmel oben, Mitte, Dunst, Horizont, Vordergrund, Sonne
 const L=[[0,'pre','pri','pri','cd','pre','yt'],[4,'pre','pri','pri','cd','pre','yt'],[5.25,'hov','cd','cl','ct','pre','yt'],[7.5,'pri','cy','ct','yt','hov','yl'],[10,'pri','cy','cl','ct','hov','w'],[14,'pri','cy','cl','ct','hov','w'],
 [17,'pri','cy','ct','yt','hov','yl'],[19.5,'hov','cy','yt','yl','pre','ye'],[20.8,'hov','cd','cl','yt','pre','ye'],[22,'pre','pri','pri','cd','pre','yt'],[24,'pre','pri','pri','cd','pre','yt']].map(([h,...f])=>[h,...f.map(k=>T[k])]);
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -106,18 +112,18 @@ const sterne=Array.from({length:110},()=>`<circle cx="${(zuf()*1600).toFixed()}"
 const linse=(x,y,w,h)=>`M${x-w} ${y}Q${x-w*.3} ${y-h} ${x} ${y-h*.8}T${x+w} ${y}Q${x} ${y+h*.5} ${x-w} ${y}z`;
 const wolken=[[1290,235,200,14],[1410,256,150,9],[700,405,190,9],[880,418,150,8],[1120,395,170,9],[420,392,150,8]].map(w=>linse(...w)).join('');
 const glanz=Array.from({length:34},(_,i)=>{const y=8+i*9.6,w=(16+i*2.6)*(.5+zuf());return`<path d="${linse((zuf()-.5)*(8+i*1.7),y,w,1.4+i*.12)}" opacity="${(.95-i*.021).toFixed(2)}"/>`}).join('');
-document.fonts.load('300 16px "Material Symbols Rounded"').then(f=>f.length&&document.documentElement.classList.add('ic')).catch(()=>{});
+const ripp=Array.from({length:70},()=>{const y=40+zuf()*290;return linse(zuf()*1600,H+y,30+y*.45*zuf(),1+y*.008)}).join('');
 let nr=0;const v=n=>`stop-color="var(--${n})"`;
 const szene=vb=>{const n='s'+nr++;return`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <linearGradient id="${n}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${v('top')}/><stop offset=".46" ${v('top')}/><stop offset=".76" ${v('mid')}/><stop offset=".9" ${v('dun')}/><stop offset="1" ${v('low')}/></linearGradient>
-<linearGradient id="${n}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${v('dun')}/><stop offset=".42" ${v('mid')}/><stop offset="1" ${v('tief')}/></linearGradient>
+<linearGradient id="${n}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" ${v('dun')}/><stop offset=".38" ${v('mid')}/><stop offset="1" ${v('tief')}/></linearGradient>
 <g id="${n}b">${ketten.map((d,i)=>`<path d="${d}" fill="var(--b${i})"/>`).join('')}<path d="${wald}" fill="var(--b4)"/></g></defs>
 <path d="M0 0h1600v${H}H0z" fill="url(#${n}h)"/><g fill="#fff" style="opacity:var(--nacht)">${sterne}</g>
 <g class="sonne" fill="var(--sonne)"><circle r="76" opacity=".14"/><circle r="54" opacity=".24"/><circle r="36"/></g>
 <g class="mond"><path d="M8-27a28 28 0 1 0 19 35a23 23 0 0 1-19-35z" fill="#fff3d7"/></g>
 <path d="${wolken}" fill="#fff" style="opacity:var(--wolke)"/><use href="#${n}b"/>
 <path d="M0 ${H}h1600v340H0z" fill="url(#${n}w)"/><use href="#${n}b" transform="translate(0 ${H*1.9}) scale(1 -.9)" opacity=".34"/>
-<g class="glanz" fill="var(--sonne)">${glanz}</g>
+<path d="${ripp}" fill="#fff" opacity=".2"/><g class="glanz" fill="var(--sonne)">${glanz}</g>
 <g fill="var(--near)"><path d="M610 ${H+2}v-20l22-17 22 17v20z"/><path d="M590 ${H+5}q45-9 95 0z"/></g><path d="M626 ${H-13}h12v9h-12z${linse(632,H+14,13,2)}${linse(632,H+24,9,2)}${linse(633,H+36,12,2)}" fill="#fcce59" style="opacity:var(--lampe)"/>
 <g transform="translate(905 690)"><path d="${linse(0,17,78,7)}" fill="var(--near)" opacity=".4"/><g class="boot" fill="var(--near)"><path d="M-66-4q64 14 132-3q-9 22-33 23h-66q-24-2-33-20z"/><path d="M-12 2q-3-27 9-31q13 2 12 31z"/><circle cx="-1" cy="-38" r="8"/><path d="M-13-41q12-13 25 0z"/><path d="M4-20l56 34" stroke="var(--near)" stroke-width="3"/><circle cx="62" cy="-12" r="4" fill="#fcce59" style="opacity:var(--lampe)"/></g></g>
 <path d="M0 900V848q150-34 330 18q60 18 110 34zM1600 900V842q-140-30-290 20q-60 20-110 38z${ufer}" fill="var(--near)"/></svg>`};
@@ -125,7 +131,7 @@ const fest=(v,a,b)=>Math.max(0,Math.min(1,(v-a)/(b-a)));
 const stell=(svg,t,x0)=>{const[top,mid,dun,low,near,so]=licht(t),set=(k,v)=>svg.style.setProperty('--'+k,v),nacht=t<12?1-fest(t,4,6):fest(t,20.4,22);
  set('top',top);set('mid',mid);set('dun',dun);set('low',low);set('near',near);set('sonne',so);set('tief',mix(top,mid,.25));set('nacht',nacht);set('wolke',.55-nacht*.45);set('lampe',t<12?1-fest(t,5.5,7):fest(t,19,20.5));
  [.2,.4,.6,.78,.88].forEach((k,i)=>set('b'+i,mix(mid,near,k)));
- const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sicht=Math.min(vb.width,r.width/Math.max(r.width/vb.width,r.height/vb.height)||vb.width),breit=sicht>1000,m0=breit?1040:800,weit=breit?370:sicht*.36,hub=x0!=null?330:breit?360:170;
+ const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sicht=Math.min(vb.width,r.width/Math.max(r.width/vb.width,r.height/vb.height)||vb.width),breit=sicht>1000,m0=breit?1040:800,weit=breit?370:sicht*.36,hub=x0!=null?330:breit?360:240;
  const bogen=k=>H+20-Math.max(0,Math.sin(Math.PI*k))**.6*hub,p=(t-5.7)/15.1,q=((t+4)%24)/10,tag=p>0&&p<1,sx=x0??m0+(p*2-1)*weit,mx=x0??m0+(q*2-1)*weit;
  const s=svg.querySelector('.sonne'),m=svg.querySelector('.mond'),g=svg.querySelector('.glanz');
  s.setAttribute('transform',`translate(${sx} ${bogen(p)})`);s.style.opacity=tag?1:0;m.setAttribute('transform',`translate(${mx} ${bogen(q)})`);m.style.opacity=q<1?nacht:0;
@@ -133,19 +139,33 @@ const stell=(svg,t,x0)=>{const[top,mid,dun,low,near,so]=licht(t),set=(k,v)=>svg.
 const saetze=[[4.5,'Die Sterne liegen im Wasser. In der Hütte hat jemand das Licht angelassen.'],[6.3,'Blaue Stunde. Der Tag holt Luft, bevor er beginnt.'],[9,'Die Sonne findet das Tal, und der Nebel macht ihr Platz.'],[11.5,'Vormittag. Das Wasser ist klar, der Kopf auch.'],[15,'Mittag. Alles steht still, sogar das Ruder.'],[18.4,'Das Licht wird länger und die Wege nach Hause auch.'],[20.8,'Für ein paar Minuten ist der See aus Gold.'],[22,'Das Gold geht, die erste Lampe bleibt.'],[25,'Die Sterne liegen im Wasser. In der Hütte hat jemand das Licht angelassen.']];
 const bilder=[[5.25,'Blaue Stunde'],[7.5,'Morgen'],[13,'Mittag'],[19.5,'Abend'],[23.5,'Nacht']],uhr=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
 $('buehne').insertAdjacentHTML('afterbegin',szene('0 0 1600 900'));const gross=$('buehne').firstElementChild,R=$('regler');
-$('wahl').innerHTML=bilder.map(([t,n])=>`<button data-t="${t*60}">${n}</button>`).join('');
-$('fries').innerHTML=bilder.map(([t,n],i)=>`<button data-t="${t*60}"><span class="bild">${szene(`${i*320} 160 320 560`)}<span class="badge">${uhr(t*60)} Uhr</span></span><h3>${n}</h3><span class="weiter">Ansehen<span class="icon" aria-hidden="true">arrow_upward</span></span></button>`).join('');
+$('ende').insertAdjacentHTML('afterbegin',szene('0 100 1600 800'));const nacht=$('ende').firstElementChild;
+$('wahl').innerHTML='<i id="linse"></i>'+bilder.map(([t,n])=>`<button data-t="${t*60}">${n}</button>`).join('');
+$('fries').innerHTML=bilder.map(([t,n],i)=>`<button data-t="${t*60}">${szene(`${i*320} 160 320 640`)}<div class="glas"><h3>${n}</h3><span>${uhr(t*60)} Uhr</span></div></button>`).join('');
+const knoepfe=[...$('wahl').querySelectorAll('button')];
 const male=()=>{const m=+R.value,t=m/60;stell(gross,t);$('zeit').textContent=uhr(m);R.setAttribute('aria-valuetext',uhr(m)+' Uhr');R.style.setProperty('--stand',m/14.39+'%');const s=saetze.find(s=>t<s[0])[1];if($('satz').textContent!==s)$('satz').textContent=s;
- for(const b of $('wahl').children)b.setAttribute('aria-pressed',Math.abs(b.dataset.t-m)<20)};
-const kacheln=()=>[...$('fries').children].forEach((b,i)=>stell(b.querySelector('svg'),bilder[i][0],i*320+160));
-let lauf=0;const ruhig=matchMedia('(prefers-reduced-motion:reduce)'),knopf=(i,t)=>{const[a,b]=$('spiel').children;a.textContent=i;b.textContent=t},halt=()=>{cancelAnimationFrame(lauf);lauf=0;knopf('play_arrow','Tag abspielen')};
-const fahr=z=>{halt();if(ruhig.matches){R.value=z;return male()}const a=+R.value,t0=performance.now(),f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/1800));R.value=a+(z-a)*(k*k*(3-2*k));male();lauf=k<1?requestAnimationFrame(f):0};lauf=requestAnimationFrame(f)};
-$('spiel').addEventListener('click',()=>{if(lauf)return halt();let v=+R.value,alt=performance.now();knopf('pause','Anhalten');const f=n=>{v=(v+Math.max(0,n-alt)*.032)%1440;alt=n;R.value=v;male();lauf=requestAnimationFrame(f)};lauf=requestAnimationFrame(f)});
+ let an;for(const b of knoepfe){const j=Math.abs(b.dataset.t-m)<20;b.setAttribute('aria-pressed',j);if(j)an=b}
+ const l=$('linse').style;l.opacity=an?1:0;if(an){l.width=an.offsetWidth+'px';l.transform=`translateX(${an.offsetLeft}px)`}};
+// Lichtbrechung: Versatzkarte je Glasform, am Rand stark, in der Mitte null (nur Chromium, sonst bleibt die Unschärfe)
+const bricht=!!window.chrome&&CSS.supports('backdrop-filter','url(#x)');
+const brechung=(el,i)=>{const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!bricht||!w||el.dataset.g===w+'x'+h)return;el.dataset.g=w+'x'+h;
+ const r=Math.min(h/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)),rand=Math.min(24,h/2.4),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),b=x.createImageData(w,h);
+ for(let py=0;py<h;py++)for(let px=0;px<w;px++){const dx=px+.5-w/2,dy=py+.5-h/2,qx=Math.abs(dx)-(w/2-r),qy=Math.abs(dy)-(h/2-r);let nx=0,ny=0,d;
+  if(qx>0&&qy>0){const l=Math.hypot(qx,qy);d=r-l;nx=qx/l*Math.sign(dx);ny=qy/l*Math.sign(dy)}else if(qx>qy){d=r-qx;nx=Math.sign(dx)}else{d=r-qy;ny=Math.sign(dy)}
+  const k=d<rand?(1-Math.max(0,d)/rand)**2:0,o=(py*w+px)*4;b.data[o]=128-nx*k*127;b.data[o+1]=128-ny*k*127;b.data[o+2]=128;b.data[o+3]=255}
+ x.putImageData(b,0,0);const id='g'+i;$(id)?.remove();
+ $('filter').insertAdjacentHTML('beforeend',`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="k"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="u"/><feDisplacementMap in="u" in2="k" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+ el.style.backdropFilter=`url(#${id}) saturate(1.5)`};
+const glaeser=[...document.querySelectorAll('.glas')];
+for(const g of glaeser)g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')});
+const alles=()=>{male();[...$('fries').children].forEach((b,i)=>stell(b.querySelector('svg'),bilder[i][0],i*320+160));stell(nacht,23.2);glaeser.forEach(brechung)};
+let lauf=0;const ruhig=matchMedia('(prefers-reduced-motion:reduce)'),knopf=an=>{$('spiel').setAttribute('aria-label',an?'Anhalten':'Tag abspielen');$('spiel').querySelector('path').setAttribute('d',an?'M4 2.500h3.500v13H4zM10.500 2.500H14v13h-3.500z':'M5 2.500v13l10.500-6.500z')},halt=()=>{cancelAnimationFrame(lauf);lauf=0;knopf(false)};
+const fahr=z=>{halt();if(ruhig.matches){R.value=z;return male()}const a=+R.value,t0=performance.now(),f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/1400));R.value=a+(z-a)*(k*k*(3-2*k));male();lauf=k<1?requestAnimationFrame(f):0};lauf=requestAnimationFrame(f)};
+$('spiel').addEventListener('click',()=>{if(lauf)return halt();let v=+R.value,alt=performance.now();knopf(true);const f=n=>{v=(v+Math.max(0,n-alt)*.032)%1440;alt=n;R.value=v;male();lauf=requestAnimationFrame(f)};lauf=requestAnimationFrame(f)});
 R.addEventListener('input',()=>{halt();male()});
 $('wahl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fahr(+b.dataset.t)});
 $('fries').addEventListener('click',e=>{const b=e.target.closest('button');if(b){scrollTo({top:0,behavior:ruhig.matches?'auto':'smooth'});fahr(+b.dataset.t)}});
-const ro=new ResizeObserver(()=>{male();kacheln()});ro.observe($('buehne'));male();kacheln();
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:R.value}));hot?.ready?.(d=>{if(d?.t){R.value=d.t;male()}});
+const ro=new ResizeObserver(alles);ro.observe($('buehne'));ro.observe($('tafel'));alles();
 }
 </script>
 </body>
